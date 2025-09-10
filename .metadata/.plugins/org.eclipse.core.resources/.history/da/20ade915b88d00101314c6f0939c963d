@@ -1,0 +1,81 @@
+package com.example.booking.web;
+
+import com.example.booking.model.Booking;
+import com.example.booking.repo.BookingRepository;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/bookings")
+public class BookingController {
+    private final BookingRepository repository;
+
+    public BookingController(BookingRepository repository) { this.repository = repository; }
+
+    @GetMapping
+    public List<Booking> all() { return repository.findAll(); }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Booking> byId(@PathVariable Long id) {
+        return repository.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    }
+
+    @PostMapping
+    public ResponseEntity<Booking> create(@Valid @RequestBody Booking booking) {
+        booking.setStatus("pending");
+        Booking saved = repository.save(booking);
+        return ResponseEntity.created(URI.create("/api/bookings/" + saved.getId())).body(saved);
+    }
+
+    @PutMapping("/{id}/checkin")
+    public ResponseEntity<Booking> checkIn(@PathVariable Long id) {
+        return repository.findById(id)
+                .map(b -> {
+                    if (!"pending".equals(b.getStatus())) {
+                        return ResponseEntity.<Booking>badRequest().build();
+                    }
+                    b.setStatus("checked_in");
+                    return ResponseEntity.ok(repository.save(b));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}/checkout")
+    public ResponseEntity<Booking> checkOut(@PathVariable Long id) {
+        return repository.findById(id)
+                .map(b -> {
+                    if (!"checked_in".equals(b.getStatus())) {
+                        return ResponseEntity.<Booking>badRequest().build();
+                    }
+                    b.setStatus("completed");
+                    return ResponseEntity.ok(repository.save(b));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}/cancel")
+    public ResponseEntity<Booking> cancel(@PathVariable Long id) {
+        return repository.findById(id)
+                .map(b -> {
+                    if ("completed".equals(b.getStatus())) {
+                        return ResponseEntity.<Booking>badRequest().build();
+                    }
+                    b.setStatus("cancelled");
+                    return ResponseEntity.ok(repository.save(b));
+                })
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    // Helper to support hotel deletion rule
+    @GetMapping("/hotels/{hotelId}/has-active")
+    public boolean hasActive(@PathVariable Long hotelId) {
+        return repository.existsByHotelIdAndCheckOutDateAfter(hotelId, LocalDate.now());
+    }
+}
+
