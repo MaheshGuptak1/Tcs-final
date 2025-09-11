@@ -31,3 +31,7 @@ logging:
   level:
     com.example.hotelmanagement: DEBUG
     org.springframework.web: DEBUG
+
+services:
+  gateway:
+    base-url: http://localhost:8080

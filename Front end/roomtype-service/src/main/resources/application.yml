@@ -24,3 +24,7 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
 
+services:
+  gateway:
+    base-url: http://localhost:8080
+

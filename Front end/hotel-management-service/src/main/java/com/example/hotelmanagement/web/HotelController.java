@@ -3,6 +3,7 @@ package com.example.hotelmanagement.web;
 import com.example.hotelmanagement.model.Hotel;
 import com.example.hotelmanagement.service.HotelService;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +21,12 @@ public class HotelController {
     @Autowired
     private HotelService hotelService;
 
+    @Autowired
+    private RoomServiceClient roomServiceClient;
+
+    @Value("${services.gateway.base-url:http://localhost:8080}")
+    private String gatewayBaseUrl;
+
     // GET /api/hotels - Get all hotels
     @GetMapping
     public ResponseEntity<List<Hotel>> getAllHotels() {
@@ -33,6 +40,18 @@ public class HotelController {
         Optional<Hotel> hotel = hotelService.getHotelById(id);
         return hotel.map(ResponseEntity::ok)
                    .orElse(ResponseEntity.notFound().build());
+    }
+
+    // GET /api/hotels/{id}/rooms - Get rooms for a hotel via room-service
+    @GetMapping("/{id}/rooms")
+    public ResponseEntity<List<RoomDto>> getRoomsForHotel(@PathVariable Long id) {
+        // Ensure hotel exists
+        Optional<Hotel> hotel = hotelService.getHotelById(id);
+        if (hotel.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        List<RoomDto> rooms = roomServiceClient.getRoomsByHotel(id);
+        return ResponseEntity.ok(rooms);
     }
 
     // POST /api/hotels - Add new hotel
