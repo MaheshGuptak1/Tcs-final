@@ -9,5 +9,12 @@ public final class Enums {
         COMPLETED,
         CANCELLED
     }
+
+    public enum PaymentMode {
+        CASH,
+        CARD,
+        UPI,
+        NET_BANKING
+    }
 }
 

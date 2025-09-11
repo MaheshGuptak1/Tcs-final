@@ -37,6 +37,11 @@ public class BookingController {
         return ResponseEntity.ok(bookingService.search(userId, hotelId, status, from, to));
     }
 
+    @GetMapping("/receptionist/list")
+    public ResponseEntity<List<Booking>> receptionistList() {
+        return ResponseEntity.ok(bookingService.listForReceptionist());
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<Booking> get(@PathVariable Long id) {
         return bookingService.getById(id)

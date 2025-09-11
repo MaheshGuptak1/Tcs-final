@@ -2,6 +2,7 @@ package com.example.booking.repo;
 
 import com.example.booking.model.Booking;
 import com.example.booking.model.Enums.BookingStatus;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -15,6 +16,8 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findByHotelId(Long hotelId);
     List<Booking> findByBookingStatus(BookingStatus status);
     List<Booking> findByHotelIdInAndBookingStatus(Collection<Long> hotelIds, BookingStatus status);
+
+    List<Booking> findAll(Sort sort);
 
     @Query("SELECT b FROM Booking b WHERE (:userId IS NULL OR b.userId = :userId) " +
             "AND (:hotelId IS NULL OR b.hotelId = :hotelId) " +

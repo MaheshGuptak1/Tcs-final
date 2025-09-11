@@ -2,6 +2,7 @@ package com.example.booking.model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.example.booking.model.Enums.BookingStatus;
+import com.example.booking.model.Enums.PaymentMode;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -67,6 +68,16 @@ public class Booking {
 
     private BigDecimal refundAmount = BigDecimal.ZERO;
 
+    // Receptionist-specific fields
+    private String guestName;
+
+    @Enumerated(EnumType.STRING)
+    private PaymentMode paymentMode;
+
+    private Boolean wantsFood;
+
+    private Boolean wantsLaundry;
+
     public Long getBookingId() { return bookingId; }
     public void setBookingId(Long bookingId) { this.bookingId = bookingId; }
     public Long getHotelId() { return hotelId; }
@@ -95,5 +106,13 @@ public class Booking {
     public void setPenalityAmount(BigDecimal penalityAmount) { this.penalityAmount = penalityAmount; }
     public BigDecimal getRefundAmount() { return refundAmount; }
     public void setRefundAmount(BigDecimal refundAmount) { this.refundAmount = refundAmount; }
+    public String getGuestName() { return guestName; }
+    public void setGuestName(String guestName) { this.guestName = guestName; }
+    public PaymentMode getPaymentMode() { return paymentMode; }
+    public void setPaymentMode(PaymentMode paymentMode) { this.paymentMode = paymentMode; }
+    public Boolean getWantsFood() { return wantsFood; }
+    public void setWantsFood(Boolean wantsFood) { this.wantsFood = wantsFood; }
+    public Boolean getWantsLaundry() { return wantsLaundry; }
+    public void setWantsLaundry(Boolean wantsLaundry) { this.wantsLaundry = wantsLaundry; }
 }
 

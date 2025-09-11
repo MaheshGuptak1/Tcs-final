@@ -3,6 +3,7 @@ com/example/booking/repo/BookingRepository.class
 com/example/booking/service/BookingService$1.class
 com/example/booking/model/Booking.class
 com/example/booking/web/BookingController.class
+com/example/booking/model/Enums$PaymentMode.class
 com/example/booking/model/Enums$BookingStatus.class
 com/example/booking/BookingServiceApplication.class
 com/example/booking/service/BookingService.class

@@ -3,6 +3,7 @@ package com.example.booking.service;
 import com.example.booking.model.Booking;
 import com.example.booking.model.Enums.BookingStatus;
 import com.example.booking.repo.BookingRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,6 +32,10 @@ public class BookingService {
 
     public List<Booking> search(Long userId, Long hotelId, BookingStatus status, LocalDateTime fromDate, LocalDateTime toDate) {
         return bookingRepository.search(userId, hotelId, status, fromDate, toDate);
+    }
+
+    public List<Booking> listForReceptionist() {
+        return bookingRepository.findAll(Sort.by(Sort.Direction.DESC, "bookingDate"));
     }
 
     public List<Booking> getByUser(Long userId) {
