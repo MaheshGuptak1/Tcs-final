@@ -1,0 +1,6 @@
+/workspace/Front end/hotel-management-service/src/main/java/com/example/hotelmanagement/HotelManagementServiceApplication.java
+/workspace/Front end/hotel-management-service/src/main/java/com/example/hotelmanagement/config/OpenApiConfig.java
+/workspace/Front end/hotel-management-service/src/main/java/com/example/hotelmanagement/model/Hotel.java
+/workspace/Front end/hotel-management-service/src/main/java/com/example/hotelmanagement/repo/HotelRepository.java
+/workspace/Front end/hotel-management-service/src/main/java/com/example/hotelmanagement/service/HotelService.java
+/workspace/Front end/hotel-management-service/src/main/java/com/example/hotelmanagement/web/HotelController.java

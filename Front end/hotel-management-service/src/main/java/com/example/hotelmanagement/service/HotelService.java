@@ -1,7 +1,6 @@
 package com.example.hotelmanagement.service;
 
 import com.example.hotelmanagement.model.Hotel;
-import com.example.hotelmanagement.model.Services;
 import com.example.hotelmanagement.repo.HotelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
