@@ -36,7 +36,7 @@
 
     <modules>
         <module>gateway</module>
-        <module>hotel-service</module>
+        <module>hotel-management-service</module>
         <module>roomtype-service</module>
         <module>room-service</module>
         <module>booking-service</module>

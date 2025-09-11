@@ -1,0 +1,5 @@
+com/example/room/RoomServiceApplication.class
+com/example/room/web/RoomController.class
+com/example/room/config/OpenApiConfig.class
+com/example/room/repo/RoomRepository.class
+com/example/room/model/Room.class
