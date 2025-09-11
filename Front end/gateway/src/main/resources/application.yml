@@ -10,7 +10,7 @@ spring:
         - RemoveRequestHeader=Cookie
       routes:
         - id: hotel-service
-          uri: http://localhost:8081
+          uri: http://localhost:8085
           predicates:
             - Path=/api/hotels/**
         - id: roomtype-service
